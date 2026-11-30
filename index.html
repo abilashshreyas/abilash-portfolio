@@ -191,12 +191,35 @@
     @media(max-width:600px){.container{width:calc(100% - 34px)}.topbar{height:72px}.navlinks{top:71px}.brand{min-width:unset}.brandtext{font-size:12px}.hero-grid{padding-top:60px}.hero-lead{font-size:14px}.hero-actions{align-items:stretch}.hero-actions .button{width:100%}.hero-panel .panel-title{font-size:25px}.panel-body{padding:27px 22px}.panel-footer{margin:24px 22px 0}.cap-strip .container{gap:14px}.cap-strip span{font-size:9px}.section{padding:66px 0}.section-head{margin-bottom:28px}.about-grid,.work-grid,.services,.skills-grid,.education-grid{grid-template-columns:1fr}.about-card{padding:27px;min-height:0}.service{min-height:0;padding:24px}.case h3{font-size:23px}.case-top{padding:26px 24px 0}.case-tags{padding:20px 24px 24px}.dash,.case-illustration{margin:24px 24px 0}.timeline-item{grid-template-columns:1fr;gap:7px}.timeline-content h3{font-size:16px}.contact-card{padding:24px}.footer .container{align-items:flex-start;flex-direction:column;justify-content:center;padding-top:22px;padding-bottom:22px}h1{font-size:clamp(42px,11.2vw,60px)}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
     @media print{.topbar,.hero-panel,.hero-actions,.contact-card .button,.mobile-toggle{display:none!important}.hero,.contact-section{background:white;color:#152333}.hero-lead,.contact-section p{color:#152333}.section{padding:25px 0}.case,.about-card,.small-card{break-inside:avoid;box-shadow:none}.cap-strip .container{min-height:0}.work-section,.skills-section{background:white}}
-  </style>
+  
+/* Smartphone-inspired motion design */
+body{background:#f5f8f7}.topbar{background:rgba(8,20,31,.94)}
+#scroll-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#42d9a2,#b8ffda);z-index:100;pointer-events:none}
+.hero-grid{perspective:1400px}.hero-panel{border:7px solid #293d49;border-radius:38px;max-width:390px;width:100%;margin:auto;min-height:550px;background:linear-gradient(155deg,#183e42,#081a2b 75%);box-shadow:0 0 0 2px #75908e,18px 20px 0 -7px #152b36,0 45px 100px #0008;transform:rotateY(var(--phone-y,-12deg)) rotateX(var(--phone-x,5deg));transform-style:preserve-3d;will-change:transform;padding-top:23px}
+.hero-panel::before{content:'';position:absolute;top:10px;left:50%;transform:translateX(-50%);width:76px;height:15px;background:#050d15;border-radius:20px;box-shadow:inset -9px 0 0 -5px #456878}
+.hero-panel::after{content:'';position:absolute;bottom:8px;left:35%;width:30%;height:4px;border-radius:5px;background:#b6d6d0;pointer-events:none}
+.panel-top{padding:20px}.panel-body{padding:25px 23px}.panel-footer{margin:20px 23px 0;padding-bottom:30px}
+.hero .profile-photo{box-shadow:0 0 0 9px #c1f6d512,0 20px 65px #0006}
+.motion-ready .reveal{opacity:0;transform:translateY(42px) scale(.98);transition:opacity .75s ease,transform .85s cubic-bezier(.2,.75,.2,1);transition-delay:var(--delay,0ms)}
+.motion-ready .reveal.visible{opacity:1;transform:none}
+.case,.service,.skills-card,.about-card{transition:box-shadow .3s,border-color .3s;background-image:linear-gradient(145deg,#ffffff08,transparent)}
+.case:hover,.service:hover,.skills-card:hover,.about-card:hover{box-shadow:0 20px 55px #124c4920;border-color:#69bca5}
+.phone-feature{background:radial-gradient(ellipse at 70% 40%,#184c4a,#091c2d 70%);color:white;overflow:hidden;padding:100px 0}
+.phone-feature .container{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px}.phone-feature p{color:#b6cbd4;max-width:500px}.phone-feature .eyebrow{color:var(--lime);margin-bottom:20px}.phone-feature h2{margin-bottom:22px}
+.scan-phone{width:min(250px,85%);height:460px;margin:auto;border:7px solid #708e91;border-radius:36px;background:linear-gradient(145deg,#102e3e,#071622);position:relative;padding:38px 20px;box-shadow:0 25px 70px #0007;overflow:hidden;transform:rotate(-7deg)}
+.scan-phone::before{content:'';position:absolute;top:10px;left:35%;width:30%;height:12px;border-radius:20px;background:#020a12}.scan-label{font-size:10px;letter-spacing:.15em;color:#b5e8d4}.scan-phone h3{font-size:24px;margin:12px 0}.scan-area{height:115px;border:1px solid #71e8b5;border-radius:10px;position:relative;display:grid;place-items:center;overflow:hidden;margin:20px 0}.barcode{width:80%;height:54px;background:repeating-linear-gradient(90deg,#d3f9e9 0 2px,transparent 2px 5px,#d3f9e9 5px 9px,transparent 9px 12px)}.scan-beam{position:absolute;left:0;right:0;top:0;height:2px;background:#83ffc4;box-shadow:0 0 18px 5px #62ffb780;animation:scan 2.8s ease-in-out infinite alternate;animation-play-state:paused}.visible .scan-beam{animation-play-state:running}@keyframes scan{to{top:98%}}.scan-row{padding:10px 0;border-bottom:1px solid #ffffff20;font-size:12px;color:#c5e4dd;display:flex;justify-content:space-between}.scan-row b{color:#91f6c3}.scan-note{font-size:10px;color:#a9c5c8;margin-top:14px}
+.motion-ready .case:not(.visible) .dash-bars span{transform:scaleY(0)}.dash-bars span{transform-origin:bottom;transition:transform 1.2s ease}
+@media(max-width:850px){.phone-feature .container{grid-template-columns:1fr}.hero-panel{transform:none;max-width:390px}.phone-feature{padding:65px 0}.scan-phone{transform:none}}
+@media(prefers-reduced-motion:reduce){.motion-ready .reveal{opacity:1;transform:none}.hero-panel,.scan-phone{transform:none}.scan-beam{animation:none!important}.dash-bars span{transform:none!important}}
+@media print{#scroll-progress,.phone-feature{display:none}.motion-ready .reveal{opacity:1;transform:none}}
+
+</style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Abilash Nandan","jobTitle":"Internal Auditor","address":{"@type":"PostalAddress","addressLocality":"Thrissur","addressRegion":"Kerala","addressCountry":"IN"},"email":"mailto:abhilashshreyas56@gmail.com","worksFor":{"@type":"Organization","name":"OPPO (Unicom Mobiles Pvt. Ltd.)"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Christ College, Irinjalakuda"},"knowsAbout":["Internal auditing","Retail compliance","Inventory reconciliation","Market operating price compliance","Excel dashboards"]}
   </script>
 </head>
 <body>
+<div id="scroll-progress" aria-hidden="true"></div>
   <header class="topbar">
     <div class="container nav-inner">
       <a class="brand" href="#home" aria-label="Abilash Nandan home"><span class="brandmark" aria-hidden="true">AN</span><span class="brandtext">ABILASH NANDAN<span>INTERNAL AUDIT &amp; OPERATIONS</span></span></a>
@@ -218,7 +241,7 @@
   alt="Abilash Nandan - Internal Auditor"
   class="profile-photo"
 >
-</strong> — an internal audit and retail operations professional focused on stock integrity, pricing compliance, and management reporting across retail and distribution channels.</p>
+</strong> — An internal audit and retail operations professional focused on stock integrity, pricing compliance, and management reporting across retail and distribution channels.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#work">Explore my work <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
             <a class="button button-outline" href="resume/Abilash_Nandan_ATS_Resume.pdf" download>Download ATS resume <svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 19h16"/></svg></a>
@@ -259,7 +282,8 @@
       </div>
     </section>
 
-    <section class="section work-section" id="work" aria-labelledby="work-heading">
+    <section class="phone-feature" aria-labelledby="phone-feature-title"><div class="container"><div class="reveal"><div class="eyebrow">Mobile retail / Inventory integrity</div><h2 id="phone-feature-title">Every device. Every record. Accounted for.</h2><p>IMEI verification, stock reconciliation and system-level checks across mobile retail and distribution channels.</p><a class="button button-primary" href="#work">Explore audit work ↗</a></div><div class="reveal" aria-hidden="true"><div class="scan-phone"><div class="scan-label">DEVICE VERIFICATION</div><h3>Inventory check</h3><div class="scan-area"><div class="barcode"></div><div class="scan-beam"></div></div><div class="scan-row">IMEI record <b>✓</b></div><div class="scan-row">Physical stock <b>✓</b></div><div class="scan-row">System record <b>✓</b></div><div class="scan-note">Illustrative audit workflow</div></div></div></div></section>
+<section class="section work-section" id="work" aria-labelledby="work-heading">
       <div class="container">
         <div class="section-head"><div><div class="eyebrow">02 / Selected work</div><h2 id="work-heading">Work that connects findings with business decisions.</h2></div><p class="section-intro">Selected responsibility areas from my CV, presented as high-level case summaries without confidential company information.</p></div>
         <div class="work-grid">
@@ -309,7 +333,7 @@
           <article class="skills-card"><h3>Operations &amp; governance</h3><div class="skill-chips"><span>MOP compliance</span><span>Channel monitoring</span><span>Evidence documentation</span><span>Sales operations</span><span>Team leadership</span><span>Retailer coordination</span><span>CRM reporting</span></div></article>
         </div>
         <div class="education-grid">
-          <div class="small-card"><span>Education</span><strong>Bachelor of Commerce (B.Com.)</strong><p>Christ College, Irinjalakuda · 2014–2017</p></div>
+          <div class="small-card"><span>Education</span><strong>Bachelor of Commerce (B.Com.)_Not completed </strong><p>Christ College, Irinjalakuda · 2014–201*</p></div>
           <div class="small-card"><span>Languages</span><strong>Malayalam · English · Hindi</strong><p>Professional communication and stakeholder coordination</p></div>
         </div>
       </div>
@@ -319,14 +343,14 @@
       <div><div class="eyebrow">05 / Contact</div><h2 id="contact-heading">Let's connect about audit and operations opportunities.</h2><p>For discussions about internal audit, retail operations, pricing governance, and MIS reporting, you can reach me directly using the details here.</p></div>
       <div class="contact-card"><span class="small-label">Contact details</span>
         <a class="contact-link" href="mailto:abhilashshreyas56@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><strong>abhilashshreyas56@gmail.com</strong><small>Email</small></span></a>
-        <a class="contact-link" href="tel:+919995333943"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.9l-1.6 1.6a16 16 0 0 0 6.4 6.4l1.6-1.6a2 2 0 0 1 1.9-.6l3 .5A2 2 0 0 1 22 16.9Z"/></svg><span><strong>+91 999 5 333 943</strong><small>Phone</small></span></a>
+        <a class="contact-link" href="tel:+919995333***"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.9l-1.6 1.6a16 16 0 0 0 6.4 6.4l1.6-1.6a2 2 0 0 1 1.9-.6l3 .5A2 2 0 0 1 22 16.9Z"/></svg><span><strong>+91 999 5 333 943</strong><small>Phone</small></span></a>
         <div class="contact-link"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><strong>Thrissur, Kerala, India</strong><small>Location</small></span></div>
         <div class="contact-link" style="border-bottom:0"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7M7 7v.1M11 17v-7m0 3a3 3 0 0 1 6 0v4"/></svg><span><strong>abilashnandan</strong><small>LinkedIn handle · verify profile URL before publishing</small></span></div>
         <a class="button button-primary" href="mailto:abhilashshreyas56@gmail.com?subject=Professional%20Opportunity%20-%20Abilash%20Nandan">Send an email <span aria-hidden="true">↗</span></a>
       </div>
     </div></section>
   </main>
-  <footer class="footer"><div class="container"><span>© <span id="year">2026</span> <b>Abilash Nandan</b>. All rights reserved.</span><span>Designed for clarity · Built with accessible HTML</span></div></footer>
+  <footer class="footer"><div class="container"><span>© <span id="year">2026</span> <b>Abilash Nandan</b>. All rights reserved.</span><span>Designed for Clarity · Inspired by Growth · Focused on Personal Well-being</span></div></footer>
   <script>
     (function(){
       var year=document.getElementById('year'); if(year) year.textContent=new Date().getFullYear();
@@ -339,5 +363,19 @@
       }
     })();
   </script>
+<script>
+(function(){
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+const nodes=document.querySelectorAll('.section-head,.about-card,.service,.case,.timeline-item,.skills-card,.small-card,.experience-left,.contact-grid > div,.phone-feature .reveal');
+if(!reduced.matches && 'IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}});},{threshold:0.08});
+ nodes.forEach((el,i)=>{el.classList.add('reveal');el.style.setProperty('--delay',`${(i%3)*85}ms`);observer.observe(el);});document.documentElement.classList.add('motion-ready');
+}else{nodes.forEach(el=>el.classList.add('visible'));}
+const bar=document.getElementById('scroll-progress'),phone=document.querySelector('.hero-panel');let pending=false;
+function update(){const y=window.scrollY,max=document.documentElement.scrollHeight-window.innerHeight;bar.style.transform=`scaleX(${max>0?Math.min(1,y/max):0})`;if(phone&&!reduced.matches&&window.innerWidth>850){const t=Math.min(1,y/650);phone.style.setProperty('--phone-y',`${-12+24*t}deg`);phone.style.setProperty('--phone-x',`${5-12*t}deg`);}pending=false;}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update);}}
+window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);update();
+})();
+</script>
 </body>
 </html>
